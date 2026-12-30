@@ -1,0 +1,33 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "./tailwind-theme.css";
+@import "./typography.css";
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    color: var(--foreground);
+    background-color: var(--background);
+    /* 泳池水面氛围：顶部一束冷光 + 右侧一点浅水色，克制不抢读数 */
+    background-image:
+      radial-gradient(1100px 520px at 8% -12%, hsl(194 85% 42% / 0.09), transparent 62%),
+      radial-gradient(820px 460px at 100% 0%, hsl(194 70% 55% / 0.07), transparent 58%);
+    background-attachment: fixed;
+  }
+
+  ::selection {
+    background: hsl(194 85% 42% / 0.18);
+  }
+
+  /* 细滚动条：贴近仪器面板的克制感 */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--border) transparent;
+  }
+}

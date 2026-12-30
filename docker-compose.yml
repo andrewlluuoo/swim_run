@@ -1,0 +1,13 @@
+services:
+  poolbot:
+    build: .
+    container_name: poolbot
+    restart: unless-stopped
+    ports:
+      - "3100:3100"
+    environment:
+      PORT: 3100
+      # SQLite 数据目录：挂载宿主机 ./data 持久化（备份/迁移直接拷这个目录）
+      DATA_DIR: /data
+    volumes:
+      - ./data:/data
